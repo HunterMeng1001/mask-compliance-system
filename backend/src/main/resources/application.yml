@@ -1,0 +1,39 @@
+server:
+  port: 8099                      # 与盒子 Web「数据推送」里 http://192.168.1.204:8099/receiver 的端口一致
+
+spring:
+  application:
+    name: mask-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/sensenebula?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+box:
+  ip: 192.168.1.101               # 商汤边缘盒子 HTTP 地址
+  port: 80
+  user: admin
+  pwd: "admin123!"
+  channel: 2                      # 实测人脸抓拍通道号是 2（不是 1）
+  channel-id: 1                   # camera 表里 channel_no=2 对应的 channel_id
+  push-key: KEY                   # 与盒子 Web 数据推送的 Http_Key 一致
+  pull-enabled: true              # 是否开启 1037 定时拉取
+  upload-dir: ./uploads           # 盒子 774 推送的图片落盘目录
+
+logging:
+  level:
+    com.sangtang.mask: info
